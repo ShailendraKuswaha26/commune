@@ -1,0 +1,78 @@
+.dev-gallery {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  color: var(--text);
+}
+
+.dev-gallery > .page-title {
+  margin-bottom: 0;
+}
+
+.dev-gallery > .muted {
+  margin-top: -12px;
+  color: var(--muted);
+}
+
+.dev-gallery > .card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.dev-gallery h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.dev-gallery h3 {
+  color: var(--text);
+}
+
+.dev-gallery p {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.dev-gallery .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dev-gallery [role="alert"] {
+  padding: 14px 16px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  background: var(--surface-2);
+}
+
+.dev-gallery time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dev-gallery .card .card {
+  margin-top: 16px;
+  background: var(--surface-2);
+}
+
+@media (max-width: 600px) {
+  .dev-gallery {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .dev-gallery > .card {
+    padding: 18px;
+  }
+}

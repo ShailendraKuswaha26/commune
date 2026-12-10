@@ -67,3 +67,27 @@ The design tokens and the icon set are described in [DESIGN.md](DESIGN.md).
 | `BrandMark` (file `BrandMark.tsx`) | The default export `Brand` is the mark with the word "Commune". The named export `BrandMark` is the mark alone. | `Brand`: `size?`: `number` (30). `BrandMark`: `size?`: `number` (32) | `components/Header.tsx`, `components/LeftNav.tsx` |
 | `Avatar` | A profile photo, or a coloured circle with the user's initial when there is none. | `username`: `string`, `url?`: `string \| null`, `size?`: `number` (40) | `components/PostCard.tsx`, `pages/PostPage.tsx` |
 | `PlusBadge` | A small gold mark next to the name of a Commune Plus member. Renders nothing when `plus` is false. | `plus`: `boolean` | `components/PostCard.tsx`, `pages/MessagesPage.tsx` |
+
+## Development component gallery
+
+The web app includes a development-only component gallery at `/dev/gallery`.
+
+Start the web development server and visit `http://localhost:5173/dev/gallery` to preview shared components without navigating through the main application.
+
+The gallery currently demonstrates:
+
+- **Appearance settings:** theme, accent colour and text size controls.
+- **Direction:** switch between left-to-right (LTR) and right-to-left (RTL).
+- **Brand identity:** the Commune brand mark.
+- **Identity:** avatars and the Plus badge.
+- **Icons:** examples from the shared icon set.
+- **Rich text:** formatted post content.
+- **Long content:** text wrapping and responsive behaviour.
+- **Relative time:** timestamps displayed in a human-readable format.
+- **Loading:** skeleton placeholders and post loading states.
+- **Error:** an accessible error message using `role="alert"`.
+- **Empty:** the shared empty-state component.
+
+The gallery is registered only when Vite is running in development mode. It must not be included in production builds.
+
+When adding a shared component, prefer realistic sample props and demonstrate important states such as loading, empty, error, long content and RTL where relevant. Keep examples self-contained and avoid requiring real user accounts or external services.
