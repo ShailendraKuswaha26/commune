@@ -24,6 +24,7 @@ import ScrollRestorer from "./components/ScrollRestorer";
 import ConfirmDialog from "./components/ConfirmDialog";
 import { handleShortcutKey } from "./lib/shortcuts";
 import { applyRobotsMeta } from "./lib/indexing";
+import { getDevGalleryRoute } from "./lib/devGalleryRoute";
 
 const PostPage = lazy(() => import("./pages/PostPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -50,6 +51,8 @@ const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPassword"));
 const HelpPage = lazy(() => import("./pages/HelpPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const DevGalleryPage = import.meta.env.DEV ? lazy(() => import("./pages/DevGalleryPage")) : null;
+const devGalleryRoute = getDevGalleryRoute(import.meta.env.DEV);
 
 const TITLES: Record<string, string> = {
   "/": "Commune: an open source community platform",
@@ -292,6 +295,9 @@ function AppRoutes() {
             </Protected>
           }
         />
+        {devGalleryRoute && DevGalleryPage && (
+          <Route path={devGalleryRoute.path} element={<DevGalleryPage />} />
+        )}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
@@ -430,7 +436,7 @@ const DESCRIPTIONS: Record<string, string> = {
 
 /** Sets the page title and meta description for a route, restoring the default description. */
 function applyRouteMeta(pathname: string, name: string) {
-  setBaseTitle(pathname === "/" ? name : `${name} · Commune`);
+  setBaseTitle(pathname === "/" ? name : `${name} Ã‚Â· Commune`);
   const description = DESCRIPTIONS[pathname] ?? DEFAULT_DESCRIPTION;
   let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if (!meta) {

@@ -40,3 +40,9 @@ npx playwright test --ui        # watch it step by step
 The tests live in `e2e/`. Keep them few and stable: one test that proves a visitor can join, post, sign out and sign
 back in catches more breakage than twenty small ones. In CI they run in the **E2E** workflow and attach a report
 (screenshots and a trace) when something fails.
+
+The web app also provides a development-only component gallery at `/dev/gallery`.
+
+After starting the web development server with `npm run dev`, open `http://localhost:5173/dev/gallery` in your browser to preview shared components and their common states.
+
+The route is registered only when `import.meta.env.DEV` is true, so it is not available in production builds. See the [component gallery documentation](COMPONENTS.md#development-component-gallery) for the examples it includes and guidance for extending it.
